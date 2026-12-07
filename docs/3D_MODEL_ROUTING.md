@@ -38,3 +38,22 @@ On refresh:
 For a reusable agent workflow, see the [global AAA 3D production skill](../skills/aaa-3d-production/SKILL.md). Its user-scope Codex/Claude installation is documented in the [toolkit README](../README.md); repository links alone do not install skills.
 
 Project `AGENTS.md` should link here and keep only a short routing rule. Preserve each project's existing gameplay, visual acceptance, resource, branch and ownership requirements; these override generic scheduling/coordination suggestions. Do not copy this entire benchmark table into multiple repositories. FlowerGuy-style non-3D apps apply the rule **only** to demanding visual design, Canvas/FX or asset-production work, using task-appropriate evidence rather than 3D scores alone.
+
+## CPU-first geometry authoring — Forma (2026-12-07)
+
+[Forma](https://github.com/wrong-nebula/forma) is an optional agent-facing authoring backend, not a game engine or full Blender replacement. Candidate release [v0.4.6](https://github.com/wrong-nebula/forma/releases/tag/v0.4.6). Upstream documents native Rust, npm/WASM and stdio MCP support, semantic CSG, bevel/shell/sweep/pattern operations, mesh inspection, decimation, glTF/GLB export and CPU-only PNG previews. Its performance claims (15.3 ms vs 1306.8 ms cold-start/export; 6–14 MB native RSS) concern small dimensioned modeling fixtures, not complete scenes or character production. No local execution was possible in the 2026-12-07 remote research session (GitHub/npm DNS unavailable); Windows performance, export fidelity and tool availability remain unmeasured.
+
+Prefer evaluating Forma on CPU-only laptops, NAS workers or remote sandboxes for static parametric hard-surface props, repeated fittings, collision candidates and fast iteration. Keep editable `.forma` recipes and the existing asset pipeline; preserve source masters, units, axes, pivots, named parts, normals, UVs, PBR materials, provenance and runtime contracts. Never silently round-trip skinned/animated or texture-rich masters through an unproven importer; inspect exported GLB with the project's validators and compare in the actual target renderer. Strict manifold checks are useful for closed solids, not a universal requirement for open game surfaces.
+
+Minimal Windows PowerShell smoke (confirm the npm version exists before running; use a resolved exact version, not a floating install):
+
+```powershell
+npm view forma-3d@0.4.6 version
+'flange = box(4, 2, 0.4) | cut(cyl(0.5, 1))' | Set-Content -Encoding ascii smoke.forma
+npx -y forma-3d@0.4.6 eval --strict --out smoke.glb smoke.forma
+npx -y forma-3d@0.4.6 render --out smoke.png smoke.forma
+```
+
+Record version, exit codes, wall time, process-tree RSS/CPU and temperature when available, model dimensions, GLB validation/import and visible result; compare against an equivalent existing Blender asset before claiming a replacement. For repeated usage use the verified native binary or cached/pinned npm package; the native Linux offline kit is an option for network-restricted sandboxes ([upstream setup](https://github.com/wrong-nebula/forma/blob/main/docs/agent-setup.md)). CLI is sufficient; optional stdio MCP is `npx -y -p forma-3d@0.4.6 forma-3d-mcp` after confirming the version. Do not require MCP for basic exports or auto-install it globally.
+
+Keep Blender/Unreal for sculpting, authored material graphs/baking, complex hero assets, rigging, skinning, facial morphs, animation and final visual validation where needed. Separate sibling tools [BoneDry](https://github.com/wrong-nebula/bonedry) (rigging/procedural animation), [Jolteon](https://github.com/wrong-nebula/jolteon) (CPU rendering) and [Hullyeah](https://github.com/wrong-nebula/hullyeah) (mesh conditioning) are independent evaluation candidates, not required dependencies. Forma is GPL-3.0-or-later: prefer a separately invoked build-time CLI/MCP process and generated assets; review licensing before bundling/linking/distributing its native or WASM code. Do not introduce paid services, new CI jobs or runtime dependencies just to evaluate it.
